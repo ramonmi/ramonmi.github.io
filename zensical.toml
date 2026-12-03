@@ -307,6 +307,9 @@ authors_file = "blog/.authors.yml"
 "miscellaneous/Rime-input-count.md" = "blog/posts/Rime-input-count.md"
 "miscellaneous/Zotero-noteTab-wideContentView.md" = "blog/posts/Zotero-noteTab-wideContentView.md"
 
+[project.plugins.git-authors]
+enabled = true
+
 [project.plugins.git-revision-date-localized]
 enabled = true
 type = "timeago"
