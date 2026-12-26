@@ -91,7 +91,7 @@ uv run python -c "import sys, rich; print(sys.executable); print(rich.__version_
 
 按当前终端使用对应的命令确认解释器来自项目 `.venv`；Windows 与 WSL 应分别创建和维护环境，不共用 `.venv`。
 
-## 用 uv 管理独立 CLI
+## 用 uv 管理独立 CLI { #uv }
 
 `uvx <工具>`（即 `uv tool run`）适合临时运行；长期使用可 `uv tool install <工具>`，并确认 uv 的工具可执行目录在 PATH。用 `uv tool list` 查看，用 `uv tool uninstall <工具>` 卸载。一次性缓存不是项目依赖；不要手动改 uv 创建的工具环境。参见[uv 工具文档](https://docs.astral.sh/uv/concepts/tools/)。
 
