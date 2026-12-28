@@ -326,10 +326,13 @@ template: my_homepage.html   # 自定义模板（需配置 overrides 目录）
 - 下标：`H~2~O`
 - 键盘键：`++ctrl+alt+del++`
 
-### 数学公式（`pymdownx.arithmatex`，需 MathJax 或 KaTeX 脚本）
+### 数学公式（已启用 `pymdownx.arithmatex` 与 MathJax 3）
 
 - 块级：`$$ ... $$` 或 `\[ ... \]`（独占行）
 - 行内：`$ ... $` 或 `\( ... \)`
+- `zensical.toml` 将 `pymdownx.arithmatex` 配置为 `generic = true`，并通过 `extra_javascript` 加载 MathJax。
+- `docs/javascripts/mathjax.js` 配置 MathJax 的行内与块级分隔符，并在 Zensical 页面导航后重新排版公式。
+- `extra_javascript` 中应先加载 `javascripts/mathjax.js`，再加载 MathJax 3 CDN 脚本；本地配置需要先于 MathJax 库执行。
 
 ### Mermaid 图表（已配置 custom_fences）
 
@@ -386,5 +389,5 @@ graph LR
 
 - 已启用：admonition、attr_list、def_list、footnotes、md_in_html、abbr、toc(permalink)、pymdownx.{arithmatex, betterem, caret, details, emoji, highlight, inlinehilite, keys, magiclink, mark, smartsymbols, superfences(mermaid), tabbed, tasklist, tilde}、glightbox
 - 已启用主题特性：navigation.*、search.*、toc.follow、content.{tabs.link, tooltips, code.copy, code.select, code.annotate, action.edit, action.view, footnote.tooltips} 等
-- 因此可直接使用：admonitions（含 `???` 折叠）、任务列表、定义列表、脚注、代码高亮/复制/选择/注解、内联代码高亮、图标/Emoji、Mermaid、内容标签页、数学公式扩展、格式化、按钮、grid、tooltips
+- 因此可直接使用：admonitions（含 `???` 折叠）、任务列表、定义列表、脚注、代码高亮/复制/选择/注解、内联代码高亮、图标/Emoji、Mermaid、内容标签页、MathJax 数学公式、格式化、按钮、grid、tooltips
 - 未启用（需先配置）：`pymdownx.snippets`（外部文件嵌入/术语表 auto_append）、`pymdownx.quotes`（GitHub callouts）、`pymdownx.blocks.caption`（图片说明）、`zensical.directives`（变体/条件内容，Spark）、tablesort（排序表）
